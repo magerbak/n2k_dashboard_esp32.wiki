@@ -150,13 +150,39 @@ This seems to work well enough but potentially its position could be
 interpolated based on last known course and speed.
 
 # Testing
+Early prototypes:
+
+<img width="1024" height="902" alt="PXL_20251112_212046210" src="https://github.com/user-attachments/assets/b9291d0f-ba0c-4026-8b1e-a3eceeab3ba7" />
+<img width="1024" height="1048" alt="PXL_20260218_155105101" src="https://github.com/user-attachments/assets/578e1870-0ec6-4c0f-b0bc-0fb221f81055" />
+
+Final assembly:
+
+<img width="1024" height="1363" alt="PXL_20260503_231817814" src="https://github.com/user-attachments/assets/cf3a23b6-b711-4542-8b87-54a08ed17b6c" />
+
+Installation:
+
+<img width="1024" height="767" alt="PXL_20260512_180706282" src="https://github.com/user-attachments/assets/bb2f85a3-0f55-4d12-894e-f8346a8a4ae4" />
 
 For testing during development I used the NMEA2000 library's ListenerSender example application to record the bus traffic on my boat for several minutes and save it via USB to my laptop as Actisense binary files. I also wrote some of my own tools for inspecting and parsing these recorded files to learn how information is sent. Reversing this process at home, I was able to play the recorded files back to the same device and have it send each message onto a test N2K bus on my workbench where my dashboard device could be monitoring the traffic.
 
 It would be helpful to have a tool for synthetically generating N2K traffic files. They exist commercially, but I haven't found a free one yet (especially for Linux).
 
 # CAD Files
+* [FreeCAD project](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel.FCStd)
+* [NavDeskComboPanel-Panel.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Panel.step)
+* [NavDeskComboPanel-Panel.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Panel.stl)
+* [NavDeskComboPanel-Lid.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Lid.step)
+* [NavDeskComboPanel-Lid.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-Lid.stl)
+* [NavDeskComboPanel-ButtonActuator.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuator.step)
+* [NavDeskComboPanel-ButtonActuator.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuator.stl)
+* [NavDeskComboPanel-ButtonActuatorPad.step](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuatorPad.step)
+* [NavDeskComboPanel-ButtonActuatorPad.stl](https://github.com/magerbak/battery_monitor/raw/refs/heads/main/assets/NavDeskComboPanel-ButtonActuatorPad.stl)
+
 # Schematics
+<img width="1100" height="580" alt="n2k_dashboard_schem" src="https://github.com/user-attachments/assets/77be920e-0c79-4023-86a8-b5c5a37ff960" />
+
+[n2k_dashboard.fzz](../../blob/main/schematics/n2k_dashboard.fzz)
+
 # Bill of Materials
 * N2K M12 5-pin male connector (https://a.co/d/0890jWp4)
 * CAN transceiver (https://www.adafruit.com/product/5708)
