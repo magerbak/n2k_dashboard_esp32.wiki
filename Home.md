@@ -150,10 +150,15 @@ This seems to work well enough but potentially its position could be
 interpolated based on last known course and speed.
 
 # Testing
+
+For testing during development I used the NMEA2000 library's ListenerSender example application to record the bus traffic on my boat for several minutes and save it via USB to my laptop as Actisense binary files. I also wrote some of my own tools for inspecting and parsing these recorded files to learn how information is sent. Reversing this process at home, I was able to play the recorded files back to the same device and have it send each message onto a test N2K bus on my workbench where my dashboard device could be monitoring the traffic.
+
+It would be helpful to have a tool for synthetically generating N2K traffic files. They exist commercially, but I haven't found a free one yet (especially for Linux).
+
 # CAD Files
 # Schematics
 # Bill of Materials
-* N2K M12 5-pin male connector (https://a.co/d/9r0e1oH)
+* N2K M12 5-pin male connector (https://a.co/d/0890jWp4)
 * CAN transceiver (https://www.adafruit.com/product/5708)
 * Inline fuse holder and 0.2A fuse (https://a.co/d/azGic2q, )
 * 12V to 5v buck converter (https://a.co/d/hKFT7bm)
