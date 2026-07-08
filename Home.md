@@ -79,21 +79,32 @@ dashboard could be mounted in place of the broken chartplotter. I planned
 to 3D print a panel mounted enclosure for my design with a connector on
 the back for a N2K spur cable.
 
+As the project progressed, I expanded it to include a second ESP32-S3
+module for [monitoring my batteries](https://github.com/magerbak/battery_monitor). This module is electrically
+separate but shares the same enclosure and mechanical design.
+
+An early prototype using a bulky automotive DC-DC converter:
+
+<img width="1024" height="902" alt="PXL_20251112_212046210" src="https://github.com/user-attachments/assets/b9291d0f-ba0c-4026-8b1e-a3eceeab3ba7" />
+
 One aspect of the design that proved challenging was figuring out how to
 cleanly present the display and buttons to the user while still being able
 to screw-mount the module to the enclosure and access the USB-C connector
-and GPIO pins on the other side of the module. The approach I adopted is
-to screw the module into threaded inserts on the inside face of the
-enclosure with cutouts for the recessed display and buttons. This required
-3D printing captive button actuators to drive the buttons through the
-cutouts and I opted for larger diameter finger pads that I super-glued
-onto the actuators outside the enclosure. The button actuators are narrow
-and they are more fragile than I would like but the cramped spacing of the
+and GPIO pins on the other side of the module. 
+
+I built up a mounting platform to accommodate threaded inserts on the inside face of the
+enclosure with cutouts for the recessed display and buttons. 
+
+<img width="1024" height="1048" alt="PXL_20260218_155105101" src="https://github.com/user-attachments/assets/578e1870-0ec6-4c0f-b0bc-0fb221f81055" />
+
+The recess required 3D printing captive button actuators to drive the buttons through the
+cutouts. The actuators have a finger pad that is super-glued on outside the enclosure. The actuators are narrow
+and more fragile than I would like but the cramped spacing of the
 buttons made it challenging to make them larger.
 
-There are three buttons to the left of the display used to drive the user
-interface and to the right is a reset button, which is left accessible
-through a pinhole.
+<img width="1024" height="825" alt="PXL_20260708_135247195" src="https://github.com/user-attachments/assets/d64384ae-d348-4a00-a552-80873a4f72b1" />
+
+The user interface is driven by the three buttons to the left of the display. To the right of the display is a reset button which is left accessible through a pinhole.
 
 The back of the enclosure has a circular cutout for mounting the N2K
 connector. This needed to clear the 1/2" plywood panel that the enclosure
@@ -103,13 +114,16 @@ front-mounted connector since this allows it to be unscrewed and
 withdrawn inside the enclosure without disconnecting any internal wires
 when sliding the enclosure in and out of the panel.
 
-The current enclosure design includes a snap-on lid at the back. In
-practice, this has proved inadequate and a different snap design is needed
+The current enclosure design includes a snap-on lid at the back. This design has proved inadequate and a different snap design is needed
 to withstand the vibrations on a boat.
 
-As the project progressed, I expanded it to include a second ESP32-S3
-module for [monitoring my batteries](https://github.com/magerbak/battery_monitor). This module is electrically
-separate but shares the same enclosure.
+Final assembly with both modules, using smaller inline shrink-wrapped DC-DC converters:
+
+<img width="1024" height="1363" alt="PXL_20260503_231817814" src="https://github.com/user-attachments/assets/cf3a23b6-b711-4542-8b87-54a08ed17b6c" />
+
+Installation at the nav station:
+
+<img width="1024" height="767" alt="PXL_20260512_180706282" src="https://github.com/user-attachments/assets/bb2f85a3-0f55-4d12-894e-f8346a8a4ae4" />
 
 ## NMEA 2000 Integration
 
@@ -150,18 +164,6 @@ This seems to work well enough but potentially its position could be
 interpolated based on last known course and speed.
 
 # Testing
-Early prototypes:
-
-<img width="1024" height="902" alt="PXL_20251112_212046210" src="https://github.com/user-attachments/assets/b9291d0f-ba0c-4026-8b1e-a3eceeab3ba7" />
-<img width="1024" height="1048" alt="PXL_20260218_155105101" src="https://github.com/user-attachments/assets/578e1870-0ec6-4c0f-b0bc-0fb221f81055" />
-
-Final assembly:
-
-<img width="1024" height="1363" alt="PXL_20260503_231817814" src="https://github.com/user-attachments/assets/cf3a23b6-b711-4542-8b87-54a08ed17b6c" />
-
-Installation:
-
-<img width="1024" height="767" alt="PXL_20260512_180706282" src="https://github.com/user-attachments/assets/bb2f85a3-0f55-4d12-894e-f8346a8a4ae4" />
 
 For testing during development I used the NMEA2000 library's ListenerSender example application to record the bus traffic on my boat for several minutes and save it via USB to my laptop as Actisense binary files. I also wrote some of my own tools for inspecting and parsing these recorded files to learn how information is sent. Reversing this process at home, I was able to play the recorded files back to the same device and have it send each message onto a test N2K bus on my workbench where my dashboard device could be monitoring the traffic.
 
